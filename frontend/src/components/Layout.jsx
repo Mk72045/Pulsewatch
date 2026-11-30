@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useConfirm } from "../context/ConfirmContext.jsx";
 import { handleApi } from "../utils/handleApi.js";
@@ -10,6 +10,9 @@ export default function Layout() {
   const { user, logout } = useAuth();
   const confirmAction = useConfirm();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // The landing page uses the full width and lays out its own sections.
+  const wide = pathname === "/";
 
   // A stray click on "Log out" should not end the session, so ask first.
   // The tone is neutral: logging out changes nothing on the server.
@@ -33,10 +36,14 @@ export default function Layout() {
     }
   }
 
-    return (
+  return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <Navbar user={user} handleLogout={handleLogout} />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+      <main
+        className={
+          wide ? "w-full flex-1" : "mx-auto w-full max-w-3xl flex-1 px-4 py-8"
+        }
+      >
         <Outlet />
       </main>
       <Footer user={user} />

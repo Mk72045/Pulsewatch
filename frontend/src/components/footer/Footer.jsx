@@ -20,7 +20,7 @@ export default function Footer({ user }) {
       <div className="h-1 bg-linear-to-r from-emerald-400 via-sky-400 to-violet-400" />
       <div className="pointer-events-none absolute -left-24 top-24 -z-10 h-64 w-64 rounded-full bg-emerald-300/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-10 -right-24 -z-10 h-64 w-64 rounded-full bg-sky-300/20 blur-3xl" />
-      <div className="mx-auto max-w-3xl px-4 py-10 md:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-10 md:px-6">
         <FooterCta user={user} />
 
         <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4">
@@ -67,7 +67,7 @@ export default function Footer({ user }) {
           <h2 className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
             What Pulsewatch does
           </h2>
-          <ul className="mt-3 grid gap-x-4 gap-y-1 sm:grid-cols-2">
+          <ul className="mt-3 grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
               <li
                 key={feature.text}
