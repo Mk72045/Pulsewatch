@@ -3,7 +3,9 @@ import NavIcon from "../navbar/NavIcon.jsx";
 export default function BackToTop() {
   function scrollUp() {
     // Smooth scrolling is skipped for people who asked for less motion.
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   }

@@ -66,7 +66,6 @@ export const features = [
   },
 ];
 
-
 // A link is shown only when its url is filled in.
 // Example: url: "https://github.com/your-name"
 export const socials = [

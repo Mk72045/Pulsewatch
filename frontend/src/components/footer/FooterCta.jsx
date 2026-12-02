@@ -6,7 +6,7 @@ export default function FooterCta({ user }) {
   const { pathname } = useLocation();
 
   // No point asking someone to register while they are on the register page.
-    // "/" is hidden because the Home page has its own call-to-action band.
+  // "/" is hidden because the Home page has its own call-to-action band.
   const hiddenOn = user
     ? ["/", "/monitors/new"]
     : ["/", "/login", "/register", "/verify-email"];
