@@ -41,10 +41,10 @@ export default function Hero({ user }) {
             </h1>
 
             <p className="mt-4 max-w-xl text-base text-slate-600 sm:text-lg">
-              Pulsewatch checks your websites and APIs on a schedule. Two
-              failed checks in a row open an incident and send you an email and
-              a Telegram message. When the site recovers, the incident closes
-              by itself.
+              Pulsewatch checks your websites and APIs on a schedule. Two failed
+              checks in a row open an incident and send you an email and a
+              Telegram message. When the site recovers, the incident closes by
+              itself.
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">

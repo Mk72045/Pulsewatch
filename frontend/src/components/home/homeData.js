@@ -6,7 +6,11 @@ export const stats = [
   { value: "2", label: "alert channels", text: "Email and Telegram" },
   { value: "2", label: "failed checks in a row", text: "open an incident" },
   { value: "3", label: "chart ranges", text: "6 hours, 24 hours, 7 days" },
-  { value: "3", label: "ways to sign in", text: "Password, email code, Google" },
+  {
+    value: "3",
+    label: "ways to sign in",
+    text: "Password, email code, Google",
+  },
 ];
 
 export const steps = [

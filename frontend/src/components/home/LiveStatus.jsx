@@ -50,10 +50,18 @@ function toResult(data) {
 
 // Colours for each state. Full class names on purpose, so Tailwind finds them.
 const themes = {
-  ok: { title: "All systems operational", dot: "bg-emerald-500", line: "#10b981" },
+  ok: {
+    title: "All systems operational",
+    dot: "bg-emerald-500",
+    line: "#10b981",
+  },
   warn: { title: "Check the database", dot: "bg-amber-500", line: "#f59e0b" },
   down: { title: "Cannot reach the API", dot: "bg-red-500", line: "#ef4444" },
-  loading: { title: "Checking systems...", dot: "bg-slate-400", line: "#94a3b8" },
+  loading: {
+    title: "Checking systems...",
+    dot: "bg-slate-400",
+    line: "#94a3b8",
+  },
 };
 
 const heartbeat =
@@ -211,8 +219,8 @@ export default function LiveStatus() {
               className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
             >
               <span className="font-semibold">Could not reach the API.</span>{" "}
-              The server may be offline or still starting up. Press Check
-              again in a moment.
+              The server may be offline or still starting up. Press Check again
+              in a moment.
             </p>
           ) : null}
 

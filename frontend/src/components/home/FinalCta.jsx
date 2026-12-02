@@ -13,7 +13,9 @@ export default function FinalCta({ user }) {
           <div className="pointer-events-none absolute -bottom-16 -left-10 -z-10 h-56 w-56 rounded-full bg-sky-300/30 blur-3xl" />
 
           <h2 className="mx-auto max-w-2xl text-balance text-2xl font-bold sm:text-4xl">
-            {user ? "Your monitors are waiting" : "Start watching your site today"}
+            {user
+              ? "Your monitors are waiting"
+              : "Start watching your site today"}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-emerald-50">
             {user
