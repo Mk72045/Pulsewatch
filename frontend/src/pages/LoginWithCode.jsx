@@ -91,7 +91,7 @@ export default function LoginWithCode() {
     setFieldErrors(result.error.fields);
   }
 
-    return (
+  return (
     <AuthCard
       icon="mail"
       title="Log in with a code"

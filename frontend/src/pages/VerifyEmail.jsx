@@ -87,15 +87,17 @@ export default function VerifyEmail() {
     }
   }
 
-    return (
+  return (
     <AuthCard
       icon="mail"
       title="Confirm your email"
       subtitle={
         <>
           We sent a 6-digit code to{" "}
-          <span className="break-all font-semibold text-slate-900">{email}</span>.
-          Enter it below to finish creating your account.
+          <span className="break-all font-semibold text-slate-900">
+            {email}
+          </span>
+          . Enter it below to finish creating your account.
         </>
       }
       footer={

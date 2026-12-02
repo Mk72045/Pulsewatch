@@ -74,7 +74,7 @@ export default function Register() {
     }
   }
 
-    return (
+  return (
     <AuthCard
       icon="register"
       title="Create your account"

@@ -48,7 +48,7 @@ export default function MonitorForm({
     }
   }
 
-    // Same look as FormField: green focus, red border when the backend complains.
+  // Same look as FormField: green focus, red border when the backend complains.
   const selectStyle = fieldErrors.intervalMinutes
     ? "border-red-400 focus:border-red-500 focus:ring-red-200"
     : "border-slate-300 hover:border-slate-400 focus:border-emerald-600 focus:ring-emerald-200";

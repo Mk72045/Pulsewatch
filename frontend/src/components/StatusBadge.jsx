@@ -1,8 +1,14 @@
+import { monitorState } from "../utils/monitorState.js";
+
+// Full class names on purpose, so Tailwind finds them.
 const styles = {
-  up: "bg-emerald-100 text-emerald-800",
-  down: "bg-red-100 text-red-800",
-  pending: "bg-amber-100 text-amber-800",
-  paused: "bg-slate-200 text-slate-700",
+  up: { badge: "bg-emerald-100 text-emerald-800", dot: "bg-emerald-500" },
+  down: { badge: "bg-red-100 text-red-800", dot: "bg-red-500" },
+  pending: {
+    badge: "bg-amber-100 text-amber-800",
+    dot: "animate-pulse bg-amber-500 motion-reduce:animate-none",
+  },
+  paused: { badge: "bg-slate-200 text-slate-700", dot: "bg-slate-400" },
 };
 
 const labels = {
@@ -12,14 +18,14 @@ const labels = {
   paused: "Paused",
 };
 
-// A paused monitor is not checked, so "Paused" wins over its old status.
 export default function StatusBadge({ monitor }) {
-  const state = monitor.isActive ? monitor.status : "paused";
+  const state = monitorState(monitor);
 
   return (
     <span
-      className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${styles[state]}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${styles[state].badge}`}
     >
+      <span className={`h-1.5 w-1.5 rounded-full ${styles[state].dot}`} />
       {labels[state]}
     </span>
   );
