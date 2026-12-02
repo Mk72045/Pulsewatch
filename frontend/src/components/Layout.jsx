@@ -5,14 +5,28 @@ import { handleApi } from "../utils/handleApi.js";
 import Navbar from "./navbar";
 import Footer from "./footer";
 
+const WIDE_PAGES = ["/dashboard"];
+
+// the landing and incidents pages draw their own full-width sections, the dashboard gets a wide column, everything else a narrow one.
+
+function mainClass(pathname) {
+  if (pathname === "/" || pathname === "/incidents") {
+    return "w-full flex-1";
+  }
+
+  if (WIDE_PAGES.includes(pathname)) {
+    return "mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:px-6";
+  }
+
+  return "mx-auto w-full max-w-3xl flex-1 px-4 py-8";
+}
+
 // Shared frame for every page. Outlet is where the matched page is drawn.
 export default function Layout() {
   const { user, logout } = useAuth();
   const confirmAction = useConfirm();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  // The landing page uses the full width and lays out its own sections.
-  const wide = pathname === "/";
 
   // A stray click on "Log out" should not end the session, so ask first.
   // The tone is neutral: logging out changes nothing on the server.
@@ -39,11 +53,7 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <Navbar user={user} handleLogout={handleLogout} />
-      <main
-        className={
-          wide ? "w-full flex-1" : "mx-auto w-full max-w-3xl flex-1 px-4 py-8"
-        }
-      >
+      <main className={mainClass(pathname)}>
         <Outlet />
       </main>
       <Footer user={user} />
