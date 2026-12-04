@@ -9,8 +9,16 @@ import Footer from "./footer";
 // page gets a narrow column.
 const FULL_WIDTH_PAGES = ["/", "/incidents", "/dashboard", "/settings"];
 
+// /monitors/<id> is a full-width page. /monitors/new and /monitors/<id>/edit
+// are forms, so they keep the narrow column.
+function isMonitorDetail(pathname) {
+  const parts = pathname.split("/").filter(Boolean);
+
+  return parts.length === 2 && parts[0] === "monitors" && parts[1] !== "new";
+}
+
 function mainClass(pathname) {
-  if (FULL_WIDTH_PAGES.includes(pathname)) {
+  if (FULL_WIDTH_PAGES.includes(pathname) || isMonitorDetail(pathname)) {
     return "w-full flex-1";
   }
 

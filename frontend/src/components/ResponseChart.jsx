@@ -1,20 +1,16 @@
-// A response-time line with an uptime strip underneath, drawn as plain SVG.
-// No charting library: the whole thing is one component and a few lines of
-// path maths, which keeps the bundle small and the behaviour easy to explain.
+import useElementWidth from "../hooks/useElementWidth.hook.js";
+import { stripState } from "../utils/chartStats.js";
 
-const WIDTH = 720;
-const HEIGHT = 236;
+// A response-time line with an uptime strip underneath, drawn as plain SVG.
+// No charting library: the chart is drawn at the real width of its box, so
+// the text is the same size on a phone and on a wide screen.
 
 const PAD_LEFT = 46;
 const PAD_RIGHT = 10;
-
 const CHART_TOP = 12;
-const CHART_BOTTOM = 164;
-const STRIP_TOP = 188;
 const STRIP_HEIGHT = 18;
-const AXIS_LABEL_Y = 224;
-
-const PLOT_WIDTH = WIDTH - PAD_LEFT - PAD_RIGHT;
+// Below this width the chart would be too cramped to read.
+const MIN_WIDTH = 280;
 
 // Rounds a maximum up to something a person would write on an axis,
 // so the top label is 300 rather than 287.
@@ -37,18 +33,6 @@ const STRIP_STYLES = {
   down: "fill-red-500",
   none: "fill-slate-200",
 };
-
-function stripState(okRatio) {
-  if (okRatio === null) {
-    return "none";
-  }
-
-  if (okRatio >= 0.999) {
-    return "up";
-  }
-
-  return okRatio > 0 ? "partial" : "down";
-}
 
 // Splits the points into runs of consecutive buckets that have data, so a gap
 // in the checks is drawn as a break in the line instead of a straight jump.
@@ -86,9 +70,28 @@ function timeLabel(iso, spanHours) {
   });
 }
 
-export default function ResponseChart({ points, spanHours }) {
+function EmptyChart() {
+  return (
+    <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
+      <p className="font-medium">No checks in this window yet</p>
+      <p className="mt-1 text-sm text-slate-600">
+        The chart fills in after the monitor has been checked a few times.
+      </p>
+    </div>
+  );
+}
+
+function Chart({ points, spanHours, measured }) {
+  const width = Math.max(measured, MIN_WIDTH);
+  // A little taller on a wide screen, so the line does not look flat.
+  const height = width >= 900 ? 300 : 236;
+  const chartBottom = height - 72;
+  const stripTop = height - 48;
+  const axisLabelY = height - 12;
+  const plotWidth = width - PAD_LEFT - PAD_RIGHT;
+
   const total = points.length;
-  const cellWidth = PLOT_WIDTH / total;
+  const cellWidth = plotWidth / total;
   // A point sits in the middle of its bucket, so the line and the strip below
   // describe the same slice of time.
   const xOf = (index) => PAD_LEFT + (index + 0.5) * cellWidth;
@@ -97,20 +100,9 @@ export default function ResponseChart({ points, spanHours }) {
     .map((point) => point.avgResponseTimeMs)
     .filter((value) => value !== null);
 
-  if (values.length === 0) {
-    return (
-      <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center">
-        <p className="font-medium">No checks in this window yet</p>
-        <p className="mt-1 text-sm text-slate-600">
-          The chart fills in after the monitor has been checked a few times.
-        </p>
-      </div>
-    );
-  }
-
   const yMax = niceCeiling(Math.max(...values) * 1.15);
   const yOf = (value) =>
-    CHART_BOTTOM - (value / yMax) * (CHART_BOTTOM - CHART_TOP);
+    chartBottom - (value / yMax) * (chartBottom - CHART_TOP);
 
   const segments = buildSegments(points, xOf, yOf);
   const gridValues = [0, 0.25, 0.5, 0.75, 1].map((part) =>
@@ -124,18 +116,26 @@ export default function ResponseChart({ points, spanHours }) {
   return (
     <div>
       <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label="Average response time and uptime over the selected window"
-        className="w-full"
-        preserveAspectRatio="none"
+        className="block max-w-full"
       >
+        <defs>
+          <linearGradient id="response-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#10b981" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
         {/* Horizontal grid, with a label on the left of each line. */}
         {gridValues.map((value) => (
           <g key={value}>
             <line
               x1={PAD_LEFT}
-              x2={WIDTH - PAD_RIGHT}
+              x2={width - PAD_RIGHT}
               y1={yOf(value)}
               y2={yOf(value)}
               className="stroke-slate-200"
@@ -152,26 +152,33 @@ export default function ResponseChart({ points, spanHours }) {
           </g>
         ))}
 
-        {/* One path per run of buckets that has data. */}
+        {/* One line (and a soft fill under it) per run of buckets with data. */}
         {segments.map((segment, segmentIndex) =>
           segment.length === 1 ? (
             <circle
               key={segmentIndex}
               cx={segment[0][0]}
               cy={segment[0][1]}
-              r="2.5"
-              className="fill-slate-900"
+              r="3"
+              className="fill-emerald-600"
             />
           ) : (
-            <polyline
-              key={segmentIndex}
-              points={segment.map(([x, y]) => `${x},${y}`).join(" ")}
-              fill="none"
-              className="stroke-slate-900"
-              strokeWidth="2"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            />
+            <g key={segmentIndex}>
+              <path
+                d={`M${segment[0][0]},${chartBottom} ${segment
+                  .map(([x, y]) => `L${x},${y}`)
+                  .join(" ")} L${segment.at(-1)[0]},${chartBottom} Z`}
+                fill="url(#response-fill)"
+              />
+              <polyline
+                points={segment.map(([x, y]) => `${x},${y}`).join(" ")}
+                fill="none"
+                className="stroke-emerald-600"
+                strokeWidth="2"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+            </g>
           ),
         )}
 
@@ -184,7 +191,7 @@ export default function ResponseChart({ points, spanHours }) {
             <rect
               key={`strip-${point.at}`}
               x={PAD_LEFT + index * cellWidth}
-              y={STRIP_TOP}
+              y={stripTop}
               width={Math.max(cellWidth - 1, 0.5)}
               height={STRIP_HEIGHT}
               rx="2"
@@ -202,13 +209,13 @@ export default function ResponseChart({ points, spanHours }) {
         {/* Three time labels are enough to read the axis without crowding it. */}
         {[
           [PAD_LEFT, firstPoint.at],
-          [PAD_LEFT + PLOT_WIDTH / 2, middlePoint.at],
-          [WIDTH - PAD_RIGHT, lastPoint.at],
+          [PAD_LEFT + plotWidth / 2, middlePoint.at],
+          [width - PAD_RIGHT, lastPoint.at],
         ].map(([x, at], index) => (
           <text
             key={`tick-${index}`}
             x={x}
-            y={AXIS_LABEL_Y}
+            y={axisLabelY}
             textAnchor={index === 0 ? "start" : index === 2 ? "end" : "middle"}
             className="fill-slate-500 text-[11px]"
           >
@@ -231,10 +238,30 @@ export default function ResponseChart({ points, spanHours }) {
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-sm bg-slate-200" /> No checks
         </span>
-        <span className="ml-auto text-slate-500">
+        <span className="text-slate-500 sm:ml-auto">
           Y axis: response time in ms
         </span>
       </div>
+    </div>
+  );
+}
+
+export default function ResponseChart({ points, spanHours }) {
+  // The box is always on the page, so its width can always be measured.
+  const [ref, width] = useElementWidth();
+  const hasData = points.some((point) => point.avgResponseTimeMs !== null);
+
+  let content = null;
+
+  if (!hasData) {
+    content = <EmptyChart />;
+  } else if (width > 0) {
+    content = <Chart points={points} spanHours={spanHours} measured={width} />;
+  }
+
+  return (
+    <div ref={ref} className="w-full">
+      {content}
     </div>
   );
 }
