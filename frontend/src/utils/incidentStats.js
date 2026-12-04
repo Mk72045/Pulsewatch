@@ -86,3 +86,30 @@ export function getInsights(incidents) {
       .map(([label, count]) => ({ label, count })),
   };
 }
+
+// Incidents per day for the last `days` days, oldest first. A day with no
+// incidents is included with a count of 0. Days use the browser time zone,
+// the same as groupByDay.
+export function getDailyCounts(incidents, days = 14) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const list = Array.from({ length: days }, (_, index) => {
+    const date = new Date(today);
+    date.setDate(today.getDate() - (days - 1 - index));
+
+    return { key: date.toDateString(), date, count: 0 };
+  });
+
+  const byKey = new Map(list.map((day) => [day.key, day]));
+
+  for (const incident of incidents) {
+    const day = byKey.get(new Date(incident.startedAt).toDateString());
+
+    if (day) {
+      day.count += 1;
+    }
+  }
+
+  return list;
+}

@@ -27,6 +27,9 @@ const chip =
   "inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium";
 
 // One outage on the timeline. It only shows data.
+// Small screens: a card with the badge beside the name and the chips below.
+// From 1536px: one wide row, name on the left, chips in the middle, badge on
+// the right. The grid "order" classes move the badge after the chips there.
 export default function IncidentRow({ incident }) {
   const ongoing = !incident.resolvedAt;
   const style = ongoing ? styles.ongoing : styles.resolved;
@@ -37,13 +40,13 @@ export default function IncidentRow({ incident }) {
     <li className="relative pl-8">
       <span
         aria-hidden="true"
-        className={`absolute top-6 left-0 h-3.5 w-3.5 rounded-full ring-4 ring-white ${style.dot}`}
+        className={`absolute top-6 left-0 h-3.5 w-3.5 rounded-full ring-4 ring-white 2xl:top-1/2 2xl:-translate-y-1/2 ${style.dot}`}
       />
 
       <div
-        className={`rounded-2xl border p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5 ${style.card}`}
+        className={`grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-3 rounded-2xl border p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5 2xl:grid-cols-[minmax(0,1fr)_auto_auto] 2xl:items-center 2xl:gap-x-6 2xl:py-4 ${style.card}`}
       >
-        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3 2xl:items-center">
           <span
             className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${style.tile}`}
           >
@@ -65,15 +68,15 @@ export default function IncidentRow({ incident }) {
               </p>
             ) : null}
           </div>
-
-          <span
-            className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-xs font-semibold ${style.badge}`}
-          >
-            {style.label}
-          </span>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <span
+          className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-xs font-semibold 2xl:order-3 ${style.badge}`}
+        >
+          {style.label}
+        </span>
+
+        <div className="col-span-2 flex flex-wrap items-center gap-2 2xl:order-2 2xl:col-span-1 2xl:max-w-lg 2xl:justify-end">
           <span
             className={`${chip} ${
               incident.error

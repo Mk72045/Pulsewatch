@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import IncidentsActivity from "../components/incidents/IncidentsActivity.jsx";
 import IncidentsEmpty from "../components/incidents/IncidentsEmpty.jsx";
 import IncidentsHeader from "../components/incidents/IncidentsHeader.jsx";
 import IncidentsInsights from "../components/incidents/IncidentsInsights.jsx";
@@ -6,6 +7,8 @@ import IncidentsSummary from "../components/incidents/IncidentsSummary.jsx";
 import IncidentsTimeline from "../components/incidents/IncidentsTimeline.jsx";
 import ListSkeleton from "../components/ListSkeleton.jsx";
 import LoadError from "../components/LoadError.jsx";
+import PageBackdrop from "../components/PageBackdrop.jsx";
+import PageContainer from "../components/PageContainer.jsx";
 import { fetchIncidents } from "../services/incidentService.js";
 import { getInsights, groupByDay } from "../utils/incidentStats.js";
 import { handleApi } from "../utils/handleApi.js";
@@ -45,26 +48,12 @@ export default function Incidents() {
   const ongoing = incidents.filter((item) => !item.resolvedAt).length;
 
   return (
-    <section className="relative isolate overflow-hidden bg-linear-to-b from-slate-50 via-emerald-50/50 to-slate-50">
-      {/* Soft colour in the side areas, so a wide screen is not plain white. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[20%] -left-32 -z-10 h-96 w-96 rounded-full bg-emerald-200/40 blur-3xl"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[45%] -right-32 -z-10 h-96 w-96 rounded-full bg-sky-200/50 blur-3xl"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[75%] -left-24 -z-10 h-80 w-80 rounded-full bg-violet-200/40 blur-3xl"
-      />
-
+    <PageBackdrop>
       <IncidentsHeader ready={ready} ongoing={ongoing}>
         {hasIncidents ? <IncidentsSummary incidents={incidents} /> : null}
       </IncidentsHeader>
 
-      <div className="mx-auto max-w-6xl px-4 py-8 md:px-6 lg:py-10">
+      <PageContainer className="py-8 lg:py-10">
         {status === "loading" ? (
           <ListSkeleton label="Loading incidents..." />
         ) : null}
@@ -76,17 +65,19 @@ export default function Incidents() {
         {ready && incidents.length === 0 ? <IncidentsEmpty /> : null}
 
         {hasIncidents ? (
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
             {/* First in the code so it shows above the list on a phone, and
-                moved to the right on a wide screen. */}
-            <div className="lg:order-2 lg:sticky lg:top-6 lg:self-start">
+                moved to the right on a wide screen. It sticks below the
+                navbar only on the widest screens, where there is room. */}
+            <div className="space-y-4 lg:order-2 lg:self-start 2xl:sticky 2xl:top-24">
               <IncidentsInsights insights={getInsights(incidents)} />
+              <IncidentsActivity incidents={incidents} />
             </div>
 
             <IncidentsTimeline groups={groupByDay(incidents)} />
           </div>
         ) : null}
-      </div>
-    </section>
+      </PageContainer>
+    </PageBackdrop>
   );
 }

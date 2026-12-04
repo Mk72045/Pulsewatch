@@ -1,4 +1,5 @@
 import NavIcon from "../navbar/NavIcon.jsx";
+import PageContainer from "../PageContainer.jsx";
 
 // Full-width banner. The summary tiles come in as children, so they sit
 // beside the text on a wide screen and below it on a small one.
@@ -29,7 +30,7 @@ export default function IncidentsHeader({ ready, ongoing, children }) {
         className="pointer-events-none absolute top-0 left-1/2 h-56 w-56 rounded-full bg-violet-200/50 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-10 pb-24 md:px-6 lg:pt-14">
+      <PageContainer className="relative pt-10 pb-24 lg:pt-14">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-start gap-4">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-amber-500 shadow-sm ring-1 ring-slate-200">
@@ -37,10 +38,10 @@ export default function IncidentsHeader({ ready, ongoing, children }) {
             </span>
 
             <div className="min-w-0">
-              <h1 className="bg-linear-to-r from-emerald-600 to-teal-600 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
+              <h1 className="bg-linear-to-r from-emerald-600 to-teal-600 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl xl:text-5xl">
                 Incidents
               </h1>
-              <p className="mt-1 max-w-md text-sm text-slate-600">
+              <p className="mt-1 max-w-xl text-sm text-slate-600">
                 Every time one of your monitors was confirmed down. Showing the
                 latest 50.
               </p>
@@ -69,12 +70,12 @@ export default function IncidentsHeader({ ready, ongoing, children }) {
           </div>
 
           {children ? (
-            <div className="sm:max-w-md lg:w-104 lg:max-w-none lg:shrink-0">
+            <div className="sm:max-w-md lg:w-104 xl:w-lg lg:max-w-none lg:shrink-0">
               {children}
             </div>
           ) : null}
         </div>
-      </div>
+      </PageContainer>
 
       {/* A heartbeat line that repeats across the full width. */}
       <svg
