@@ -19,6 +19,31 @@ function averageUptime(monitors, summaryById) {
   };
 }
 
+// One tinted tile: icon and label on top, the content below.
+// Full class names are passed in, so Tailwind finds them.
+function Tile({ box, chip, icon, label, children }) {
+  return (
+    <li
+      className={`min-w-0 rounded-2xl border p-3.5 shadow-sm sm:p-4 ${box}`}
+    >
+      <div className="flex items-center gap-2.5">
+        <span
+          className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${chip}`}
+        >
+          <NavIcon name={icon} className="h-5 w-5" />
+        </span>
+        <p className="min-w-0 text-xs leading-tight font-medium text-slate-600">
+          {label}
+        </p>
+      </div>
+      {children}
+    </li>
+  );
+}
+
+const valueClass = "mt-2 text-2xl font-bold sm:text-3xl";
+const hintClass = "mt-0.5 text-xs text-slate-500";
+
 export default function DashboardStats({ monitors, summaryById, max }) {
   const total = monitors.length;
   const states = monitors.map(monitorState);
@@ -50,61 +75,25 @@ export default function DashboardStats({ monitors, summaryById, max }) {
     }
   }
 
-  // Full class names on purpose, so Tailwind finds them.
-  const tiles = [
-    {
-      label: "Up now",
-      value: up,
-      hint: "Responding normally",
-      icon: "check",
-      chip: "bg-emerald-100 text-emerald-600",
-      card: "border-slate-200 bg-white",
-    },
-    {
-      label: "Down now",
-      value: down,
-      hint: down > 0 ? "Needs your attention" : "Nothing is down",
-      icon: "incidents",
-      chip: "bg-red-100 text-red-600",
-      card: down > 0 ? "border-red-200 bg-red-50" : "border-slate-200 bg-white",
-    },
-    {
-      label: "Average uptime (24h)",
-      value: average ? `${average.percent}%` : "n/a",
-      valueClass: averageTone,
-      hint: average
-        ? `Across ${average.count} ${average.count === 1 ? "monitor" : "monitors"}`
-        : "No checks in 24h",
-      icon: "chart",
-      chip: "bg-sky-100 text-sky-600",
-      card: "border-slate-200 bg-white",
-    },
-  ];
-
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <li className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-violet-100 text-violet-600">
-            <NavIcon name="server" className="h-5 w-5" />
-          </span>
-          <div>
-            <p className="text-xs text-slate-500">Monitors used</p>
-            <p className="text-xl font-bold text-slate-900">
-              {total}{" "}
-              <span className="text-sm font-medium text-slate-400">
-                / {max}
-              </span>
-            </p>
-          </div>
-        </div>
+    <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <Tile
+        box="border-violet-200 bg-violet-50"
+        chip="bg-violet-100 text-violet-600"
+        icon="server"
+        label="Monitors used"
+      >
+        <p className={`${valueClass} text-violet-900`}>
+          {total}{" "}
+          <span className="text-sm font-medium text-slate-400">/ {max}</span>
+        </p>
         <div
           role="progressbar"
           aria-label="Monitors used"
           aria-valuenow={total}
           aria-valuemin={0}
           aria-valuemax={max}
-          className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"
+          className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-violet-100"
         >
           {/* The width is a number we calculate, so it needs an inline style. */}
           <div
@@ -112,31 +101,53 @@ export default function DashboardStats({ monitors, summaryById, max }) {
             style={{ width: `${percent}%` }}
           />
         </div>
-      </li>
+      </Tile>
 
-      {tiles.map((tile) => (
-        <li
-          key={tile.label}
-          className={`rounded-2xl border p-4 shadow-sm ${tile.card}`}
+      <Tile
+        box="border-emerald-200 bg-emerald-50"
+        chip="bg-emerald-100 text-emerald-600"
+        icon="check"
+        label="Up now"
+      >
+        <p className={`${valueClass} text-emerald-800`}>{up}</p>
+        <p className={hintClass}>Responding normally</p>
+      </Tile>
+
+      <Tile
+        box={
+          down > 0
+            ? "border-red-300 bg-red-100"
+            : "border-red-100 bg-red-50/70"
+        }
+        chip="bg-red-100 text-red-600"
+        icon="incidents"
+        label="Down now"
+      >
+        <p
+          className={`${valueClass} ${down > 0 ? "text-red-700" : "text-slate-900"}`}
         >
-          <div className="flex items-center gap-3">
-            <span
-              className={`grid h-10 w-10 place-items-center rounded-xl ${tile.chip}`}
-            >
-              <NavIcon name={tile.icon} className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-xs text-slate-500">{tile.label}</p>
-              <p
-                className={`text-xl font-bold ${tile.valueClass ?? "text-slate-900"}`}
-              >
-                {tile.value}
-              </p>
-            </div>
-          </div>
-          <p className="mt-3 text-xs text-slate-500">{tile.hint}</p>
-        </li>
-      ))}
+          {down}
+        </p>
+        <p className={hintClass}>
+          {down > 0 ? "Needs your attention" : "Nothing is down"}
+        </p>
+      </Tile>
+
+      <Tile
+        box="border-sky-200 bg-sky-50"
+        chip="bg-sky-100 text-sky-600"
+        icon="chart"
+        label="Average uptime (24h)"
+      >
+        <p className={`${valueClass} ${averageTone}`}>
+          {average ? `${average.percent}%` : "n/a"}
+        </p>
+        <p className={hintClass}>
+          {average
+            ? `Across ${average.count} ${average.count === 1 ? "monitor" : "monitors"}`
+            : "No checks in 24h"}
+        </p>
+      </Tile>
     </ul>
   );
 }

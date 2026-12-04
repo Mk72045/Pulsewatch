@@ -5,17 +5,13 @@ import { handleApi } from "../utils/handleApi.js";
 import Navbar from "./navbar";
 import Footer from "./footer";
 
-const WIDE_PAGES = ["/dashboard"];
-
-// the landing and incidents pages draw their own full-width sections, the dashboard gets a wide column, everything else a narrow one.
+// These pages draw their own full-width sections and spacing. Every other
+// page gets a narrow column.
+const FULL_WIDTH_PAGES = ["/", "/incidents", "/dashboard"];
 
 function mainClass(pathname) {
-  if (pathname === "/" || pathname === "/incidents") {
+  if (FULL_WIDTH_PAGES.includes(pathname)) {
     return "w-full flex-1";
-  }
-
-  if (WIDE_PAGES.includes(pathname)) {
-    return "mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:px-6";
   }
 
   return "mx-auto w-full max-w-3xl flex-1 px-4 py-8";

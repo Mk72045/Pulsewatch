@@ -5,6 +5,7 @@ import MonitorToolbar from "../components/dashboard/MonitorToolbar.jsx";
 import ListSkeleton from "../components/ListSkeleton.jsx";
 import LoadError from "../components/LoadError.jsx";
 import MonitorCard from "../components/MonitorCard.jsx";
+import PageBackdrop from "../components/PageBackdrop.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import useMonitorActions from "../hooks/useMonitorActions.hook.js";
 import useMonitorFilters from "../hooks/useMonitorFilters.hook.js";
@@ -19,35 +20,40 @@ export default function Dashboard() {
 
   const { monitors, status } = list;
   const { visible, filtered } = filters;
+  const ready = status === "ready";
   const atLimit = monitors.length >= MAX_MONITORS;
 
   return (
-    <section>
+    <PageBackdrop>
       <DashboardHeader
         name={user.name}
-        ready={status === "ready"}
+        ready={ready}
         atLimit={atLimit}
         refreshing={list.refreshing}
         updatedAt={list.updatedAt}
         refreshSeconds={REFRESH_SECONDS}
         onRefresh={list.refresh}
-      />
+        total={monitors.length}
+        down={filters.counts.down}
+      >
+        {ready ? (
+          <DashboardStats
+            monitors={monitors}
+            summaryById={list.summaryById}
+            max={MAX_MONITORS}
+          />
+        ) : null}
+      </DashboardHeader>
 
-      <div className="mt-6">
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 md:px-6">
         {status === "loading" ? <ListSkeleton grid /> : null}
 
         {status === "error" ? (
           <LoadError message={list.loadError} onRetry={list.retry} />
         ) : null}
 
-        {status === "ready" ? (
-          <div className="space-y-6">
-            <DashboardStats
-              monitors={monitors}
-              summaryById={list.summaryById}
-              max={MAX_MONITORS}
-            />
-
+        {ready ? (
+          <>
             {monitors.length > 0 ? (
               <MonitorToolbar
                 query={filters.query}
@@ -83,9 +89,9 @@ export default function Dashboard() {
                 ))}
               </ul>
             )}
-          </div>
+          </>
         ) : null}
       </div>
-    </section>
+    </PageBackdrop>
   );
 }
