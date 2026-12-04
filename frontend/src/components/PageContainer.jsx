@@ -4,7 +4,7 @@
 export default function PageContainer({ className = "", children }) {
   return (
     <div
-      className={`mx-auto w-full max-w-6xl px-4 md:px-6 xl:max-w-7xl xl:px-8 2xl:max-w-[90rem] ${className}`}
+      className={`mx-auto w-full max-w-6xl px-4 md:px-6 xl:max-w-7xl xl:px-8 2xl:max-w-360 ${className}`}
     >
       {children}
     </div>

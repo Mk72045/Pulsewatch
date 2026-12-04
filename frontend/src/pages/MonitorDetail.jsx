@@ -7,6 +7,8 @@ import MonitorDetails from "../components/monitor/MonitorDetails.jsx";
 import MonitorHero from "../components/monitor/MonitorHero.jsx";
 import MonitorInsights from "../components/monitor/MonitorInsights.jsx";
 import MonitorLastError from "../components/monitor/MonitorLastError.jsx";
+import MonitorSlices from "../components/monitor/MonitorSlices.jsx";
+import MonitorSpeed from "../components/monitor/MonitorSpeed.jsx";
 import MonitorStats from "../components/monitor/MonitorStats.jsx";
 import PageBackdrop from "../components/PageBackdrop.jsx";
 import PageContainer from "../components/PageContainer.jsx";
@@ -51,8 +53,9 @@ export default function MonitorDetail() {
       <PageContainer className="space-y-6 py-8">
         <MonitorLastError monitor={monitor} />
 
-        {/* items-start: each card is only as tall as its own content. */}
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_24rem]">
+        {/* Row 1: the chart and the summary. Grid items stretch, so both cards
+            end at the same height and leave no empty space. */}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
           <MonitorChartCard
             range={range}
             onRange={detail.setRange}
@@ -60,16 +63,23 @@ export default function MonitorDetail() {
             status={detail.historyStatus}
             spanHours={detail.spanHours}
           />
+          {history ? <MonitorInsights history={history} range={range} /> : null}
+        </div>
 
-          <div className="space-y-6">
-            <MonitorDetails monitor={monitor} />
-            {history ? (
-              <MonitorInsights history={history} range={range} />
-            ) : null}
-          </div>
+        {/* Row 2: three cards across the full width. */}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <MonitorDetails
+            monitor={monitor}
+            className="md:col-span-2 xl:col-span-1"
+          />
+          {history ? (
+            <>
+              <MonitorSpeed history={history} />
+              <MonitorSlices history={history} />
+            </>
+          ) : null}
         </div>
       </PageContainer>
     </PageBackdrop>
   );
 }
-  

@@ -37,3 +37,54 @@ export function getWindowStats(points) {
 
   return { ...counts, fastest, slowest };
 }
+
+// A slice belongs to the first band whose "max" is above its response time.
+export const SPEED_BANDS = [
+  { key: "fast", label: "Under 100 ms", max: 100 },
+  { key: "good", label: "100 to 300 ms", max: 300 },
+  { key: "slow", label: "300 to 1000 ms", max: 1000 },
+  { key: "verySlow", label: "Over 1000 ms", max: Infinity },
+];
+
+// How many slices fall in each speed band, with the share of the slices
+// that have a response time.
+export function getSpeedBands(points) {
+  const counts = SPEED_BANDS.map(() => 0);
+  let total = 0;
+
+  for (const point of points) {
+    const value = point.avgResponseTimeMs;
+
+    if (value === null) {
+      continue;
+    }
+
+    total += 1;
+    counts[SPEED_BANDS.findIndex((band) => value < band.max)] += 1;
+  }
+
+  return SPEED_BANDS.map((band, index) => ({
+    ...band,
+    count: counts[index],
+    percent: total > 0 ? Math.round((counts[index] / total) * 100) : 0,
+  }));
+}
+
+// The slowest slices, slowest first. filter() makes a new array, so the
+// original list is never changed by the sort.
+export function getSlowestSlices(points, limit = 3) {
+  return points
+    .filter((point) => point.avgResponseTimeMs !== null)
+    .sort((a, b) => b.avgResponseTimeMs - a.avgResponseTimeMs)
+    .slice(0, limit);
+}
+
+// Slices where some or all checks failed, newest first, and how many there
+// are in total.
+export function getFailedSlices(points, limit = 4) {
+  const failed = points
+    .filter((point) => point.okRatio !== null && point.okRatio < 0.999)
+    .reverse();
+
+  return { items: failed.slice(0, limit), total: failed.length };
+}

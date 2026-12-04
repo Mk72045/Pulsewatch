@@ -1,8 +1,20 @@
 import { Link } from "react-router-dom";
 import NavIcon from "../navbar/NavIcon.jsx";
+import PageContainer from "../PageContainer.jsx";
 
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600";
+
+// "Good morning", "Good afternoon" or "Good evening", from the browser clock.
+function greeting() {
+  const hour = new Date().getHours();
+
+  if (hour < 12) {
+    return "Good morning";
+  }
+
+  return hour < 18 ? "Good afternoon" : "Good evening";
+}
 
 // Full-width banner. The stat cards come in as children and sit inside it.
 export default function DashboardHeader({
@@ -43,7 +55,7 @@ export default function DashboardHeader({
         className="pointer-events-none absolute top-0 left-1/2 h-56 w-56 rounded-full bg-violet-200/50 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-8 pb-16 md:px-6 lg:pt-12">
+      <PageContainer className="relative pt-8 pb-16 lg:pt-12">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex min-w-0 items-start gap-4">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-emerald-600 shadow-sm ring-1 ring-slate-200">
@@ -54,7 +66,9 @@ export default function DashboardHeader({
               <h1 className="bg-linear-to-r from-emerald-600 to-teal-600 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
                 Your monitors
               </h1>
-              <p className="mt-1 text-sm text-slate-600">Hi {name}.</p>
+              <p className="mt-1 text-sm text-slate-600">
+                {greeting()}, {name}.
+              </p>
 
               {ready ? (
                 <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -127,7 +141,7 @@ export default function DashboardHeader({
         </div>
 
         {children ? <div className="mt-8">{children}</div> : null}
-      </div>
+      </PageContainer>
 
       {/* A heartbeat line that repeats across the full width. */}
       <svg

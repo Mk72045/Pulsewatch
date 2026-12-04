@@ -1,11 +1,13 @@
 import { formatDateTime, timeAgo } from "../../utils/formatTime.js";
 import NavIcon from "../navbar/NavIcon.jsx";
 import StatusBadge from "../StatusBadge.jsx";
+import MonitorPanel from "./MonitorPanel.jsx";
+import MonitorUrl from "./MonitorUrl.jsx";
 
 // One labelled fact. Full class names are passed in, so Tailwind finds them.
 function Row({ icon, chip, label, children }) {
   return (
-    <div className="flex items-start gap-3 py-3">
+    <div className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
       <span
         className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg ${chip}`}
       >
@@ -13,7 +15,7 @@ function Row({ icon, chip, label, children }) {
       </span>
       <div className="min-w-0 flex-1">
         <dt className="text-xs text-slate-500">{label}</dt>
-        <dd className="mt-0.5 text-sm font-medium text-slate-900 [overflow-wrap:anywhere]">
+        <dd className="mt-0.5 text-sm font-medium wrap-break-words text-slate-900">
           {children}
         </dd>
       </div>
@@ -23,7 +25,7 @@ function Row({ icon, chip, label, children }) {
 
 // The facts about the monitor itself, from the data already loaded. The full
 // address is here too, so it can always be read in full.
-export default function MonitorDetails({ monitor }) {
+export default function MonitorDetails({ monitor, className = "" }) {
   // "HTTP 200 · 301 ms". A failed check has no response time, so each part
   // is shown only when it exists. A loose != catches null and undefined.
   const result = [
@@ -38,17 +40,17 @@ export default function MonitorDetails({ monitor }) {
   const unit = monitor.intervalMinutes === 1 ? "minute" : "minutes";
 
   return (
-    <section
-      aria-labelledby="details-title"
-      className="min-w-0 rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm sm:p-5"
+    <MonitorPanel
+      id="details-title"
+      tone="violet"
+      icon="server"
+      title="Monitor details"
+      subtitle="Everything about this monitor"
+      className={className}
     >
-      <h2 id="details-title" className="text-sm font-semibold text-slate-800">
-        Monitor details
-      </h2>
-
-      <dl className="mt-2 divide-y divide-slate-100">
+      <dl className="divide-y divide-slate-100">
         <Row icon="globe" chip="bg-sky-100 text-sky-600" label="Address">
-          {monitor.url}
+          <MonitorUrl url={monitor.url} showIcon={false} />
         </Row>
 
         <Row icon="pulse" chip="bg-emerald-100 text-emerald-600" label="Status">
@@ -59,7 +61,11 @@ export default function MonitorDetails({ monitor }) {
           Every {monitor.intervalMinutes} {unit}
         </Row>
 
-        <Row icon="clock" chip="bg-violet-100 text-violet-600" label="Last check">
+        <Row
+          icon="clock"
+          chip="bg-violet-100 text-violet-600"
+          label="Last check"
+        >
           {monitor.lastCheckedAt ? (
             <>
               {timeAgo(monitor.lastCheckedAt)}
@@ -76,6 +82,6 @@ export default function MonitorDetails({ monitor }) {
           {result || "—"}
         </Row>
       </dl>
-    </section>
+    </MonitorPanel>
   );
 }

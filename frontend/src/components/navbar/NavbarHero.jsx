@@ -5,6 +5,7 @@ import LogoutButton from "./LogoutButton.jsx";
 import MenuIcon from "./MenuIcon.jsx";
 import NavItem from "./NavItem.jsx";
 import ProfileMenu from "./ProfileMenu.jsx";
+import PageContainer from "../PageContainer.jsx";
 
 // "paths" lists every URL start that should light this link up.
 // Monitor pages live under /monitors, but they belong to the Dashboard.
@@ -61,7 +62,7 @@ const NavbarHero = ({ user, handleLogout }) => {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
+        <PageContainer className="flex items-center justify-between py-3">
           <Link
             to="/"
             className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600"
@@ -105,7 +106,7 @@ const NavbarHero = ({ user, handleLogout }) => {
           >
             <MenuIcon />
           </button>
-        </div>
+        </PageContainer>
       </header>
 
       {/* Mobile drawer. Outside <header> on purpose: the header has backdrop-blur,

@@ -21,6 +21,14 @@ const stripe = {
   paused: "bg-slate-300",
 };
 
+// A soft tint and border behind the card, by state. Paused and up stay plain.
+const tint = {
+  up: "border-slate-200 bg-white",
+  down: "border-red-200 bg-linear-to-br from-red-50 to-white",
+  pending: "border-amber-200 bg-linear-to-br from-amber-50 to-white",
+  paused: "border-slate-200 bg-white",
+};
+
 // The line that says what the latest check found.
 function describeCheck(monitor) {
   if (!monitor.isActive) {
@@ -65,7 +73,9 @@ export default function MonitorCard({
   const state = monitorState(monitor);
 
   return (
-    <li className="relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none">
+    <li
+      className={`relative flex flex-col overflow-hidden rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md motion-reduce:transition-none ${tint[state]}`}
+    >
       <span
         aria-hidden="true"
         className={`absolute inset-y-0 left-0 w-1 ${stripe[state]}`}

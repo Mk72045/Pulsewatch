@@ -4,6 +4,7 @@ import BackLink from "../BackLink.jsx";
 import NavIcon from "../navbar/NavIcon.jsx";
 import PageContainer from "../PageContainer.jsx";
 import StatusBadge from "../StatusBadge.jsx";
+import MonitorUrl from "./MonitorUrl.jsx";
 
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600";
@@ -91,7 +92,7 @@ export default function MonitorHero({ monitor, deleting, onDelete, children }) {
 
         {/* On a phone the buttons go below the name, so the name gets the full width. */}
         <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex min-w-0 items-start gap-3 sm:gap-4">
+          <div className="flex min-w-0 items-start gap-3 sm:flex-1 sm:gap-4">
             <span
               className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 sm:h-12 sm:w-12 ${theme.tile}`}
             >
@@ -101,7 +102,7 @@ export default function MonitorHero({ monitor, deleting, onDelete, children }) {
             <div className="min-w-0">
               {/* No truncate: a long name wraps onto the next line. */}
               <h1
-                className={`bg-linear-to-r bg-clip-text py-0.5 text-2xl leading-tight font-bold tracking-tight text-transparent [overflow-wrap:anywhere] sm:text-4xl ${theme.title}`}
+                className={`bg-linear-to-r bg-clip-text py-0.5 text-2xl leading-tight font-bold tracking-tight text-transparent wrap-break-words sm:text-4xl ${theme.title}`}
               >
                 {monitor.name}
               </h1>
@@ -111,16 +112,11 @@ export default function MonitorHero({ monitor, deleting, onDelete, children }) {
                 <span className="text-sm text-slate-600">{theme.message}</span>
               </div>
 
-              {/* The whole address is shown, and it wraps when it is long. */}
-              <p className="mt-2 flex items-start gap-1.5 text-sm text-slate-600">
-                <NavIcon
-                  name="globe"
-                  className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
-                />
-                <span className="min-w-0 [overflow-wrap:anywhere]">
-                  {monitor.url}
-                </span>
-              </p>
+              {/* The whole address is shown, wraps when it is long, and opens the site. */}
+              <MonitorUrl
+                url={monitor.url}
+                className="mt-2 text-sm text-slate-600"
+              />
             </div>
           </div>
 
