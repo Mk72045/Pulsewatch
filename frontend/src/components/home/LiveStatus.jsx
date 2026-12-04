@@ -143,7 +143,7 @@ export default function LiveStatus() {
   return (
     <section
       aria-labelledby="live-status-title"
-      className="bg-slate-50 py-12 sm:py-16"
+            className="py-12 sm:py-16"
     >
       <Container>
         <div className="relative isolate overflow-hidden rounded-3xl border border-slate-200 bg-linear-to-br from-white via-white to-emerald-50 p-6 shadow-sm sm:p-8">

@@ -13,7 +13,6 @@ const perks = [
   { label: "Email alerts", icon: "mail" },
   { label: "Telegram alerts", icon: "bell" },
   { label: "Public status page", icon: "globe" },
-  { label: "Google sign-in", icon: "key" },
 ];
 
 export default function Hero({ user }) {
@@ -21,6 +20,11 @@ export default function Hero({ user }) {
     <section className="relative isolate overflow-hidden bg-linear-to-br from-white via-emerald-50 to-sky-50">
       <div className="pointer-events-none absolute -right-20 -top-20 -z-10 h-80 w-80 rounded-full bg-emerald-300/30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 left-1/4 -z-10 h-80 w-80 rounded-full bg-sky-300/30 blur-3xl" />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-b from-transparent to-sky-50"
+      />
 
       <Container className="py-12 sm:py-16 lg:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">

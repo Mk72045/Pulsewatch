@@ -25,7 +25,7 @@ export default function StatsStrip() {
   return (
     <section
       aria-label="Pulsewatch at a glance"
-      className="border-y border-slate-200 bg-white py-10"
+            className="py-10"
     >
       <Container>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">

@@ -7,7 +7,7 @@ export default function Features() {
   return (
     <section
       aria-labelledby="features-title"
-      className="bg-white py-12 sm:py-16 lg:py-20"
+            className="bg-linear-to-b from-transparent via-violet-100/60 to-transparent py-12 sm:py-16 lg:py-20"
     >
       <Container>
         <SectionHeading

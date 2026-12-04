@@ -7,7 +7,7 @@ export default function HowItWorks() {
   return (
     <section
       aria-labelledby="how-title"
-      className="bg-white py-12 sm:py-16 lg:py-20"
+            className="bg-linear-to-b from-transparent via-amber-50/70 to-transparent py-12 sm:py-16 lg:py-20"
     >
       <Container>
         <SectionHeading

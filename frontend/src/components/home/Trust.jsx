@@ -7,7 +7,7 @@ export default function Trust() {
   return (
     <section
       aria-labelledby="trust-title"
-      className="bg-slate-50 py-12 sm:py-16 lg:py-20"
+            className="py-12 sm:py-16 lg:py-20"
     >
       <Container>
         <div className="rounded-3xl border border-emerald-100 bg-linear-to-br from-emerald-50 via-white to-sky-50 p-6 sm:p-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">

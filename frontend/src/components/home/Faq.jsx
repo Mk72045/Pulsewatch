@@ -7,7 +7,7 @@ export default function Faq() {
   return (
     <section
       aria-labelledby="faq-title"
-      className="bg-white py-12 sm:py-16 lg:py-20"
+      className="bg-linear-to-b from-transparent via-indigo-50/70 to-transparent py-12 sm:py-16 lg:py-20"
     >
       <Container>
         <SectionHeading
@@ -20,7 +20,7 @@ export default function Faq() {
           {faq.map((item) => (
             <details
               key={item.question}
-              className="group rounded-xl border border-slate-200 bg-white p-4 open:shadow-sm"
+              className="group rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-emerald-200 open:border-emerald-200 open:bg-emerald-50/40 open:shadow-sm motion-reduce:transition-none"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded text-sm font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 [&::-webkit-details-marker]:hidden">
                 {item.question}

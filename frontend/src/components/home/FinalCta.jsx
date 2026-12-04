@@ -6,7 +6,7 @@ const focus =
 
 export default function FinalCta({ user }) {
   return (
-    <section className="bg-white pb-16 pt-4 sm:pb-20">
+    <section className="pb-16 pt-4 sm:pb-20">
       <Container>
         <div className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-emerald-700 via-teal-700 to-sky-800 px-6 py-12 text-center text-white shadow-lg shadow-emerald-700/20 sm:px-12 sm:py-16">
           <div className="pointer-events-none absolute -right-10 -top-10 -z-10 h-56 w-56 rounded-full bg-white/20 blur-3xl" />

@@ -18,10 +18,6 @@ export default function SamplePreview() {
   return (
     <div className="relative">
       <div className="relative rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-emerald-900/5 sm:p-6">
-        <span className="absolute -top-3 right-4 rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-semibold text-violet-700">
-          Example
-        </span>
-
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate font-semibold text-slate-900">my-website</p>

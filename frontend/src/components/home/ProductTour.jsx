@@ -24,7 +24,7 @@ export default function ProductTour() {
   return (
     <section
       aria-labelledby="tour-title"
-      className="bg-slate-50 py-12 sm:py-16 lg:py-20"
+            className="bg-linear-to-b from-transparent via-sky-100/60 to-transparent py-12 sm:py-16 lg:py-20"
     >
       <Container>
         <SectionHeading
