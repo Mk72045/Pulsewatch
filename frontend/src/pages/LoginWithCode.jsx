@@ -4,7 +4,7 @@ import FormField from "../components/FormField.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { requestLoginCode } from "../services/authService.js";
 import { handleApi } from "../utils/handleApi.js";
-import AuthCard from "../components/auth/AuthCard.jsx";
+import AuthLayout from "../components/auth/AuthLayout.jsx";
 import SubmitButton from "../components/SubmitButton.jsx";
 
 // Seconds before "Send a new code" is allowed again. Kept equal to the
@@ -92,8 +92,9 @@ export default function LoginWithCode() {
   }
 
   return (
-    <AuthCard
+    <AuthLayout
       icon="mail"
+      tone="sky"
       title="Log in with a code"
       subtitle="No password needed. We email a 6-digit code, and you enter it here."
       footer={
@@ -192,6 +193,6 @@ export default function LoginWithCode() {
           </div>
         </>
       )}
-    </AuthCard>
+    </AuthLayout>
   );
 }

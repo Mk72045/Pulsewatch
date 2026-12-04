@@ -5,7 +5,7 @@ import FormField from "../components/FormField.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
 import { handleApi } from "../utils/handleApi.js";
-import AuthCard from "../components/auth/AuthCard.jsx";
+import AuthLayout from "../components/auth/AuthLayout.jsx";
 import GoogleSection from "../components/auth/GoogleSection.jsx";
 import SubmitButton from "../components/SubmitButton.jsx";
 
@@ -75,8 +75,9 @@ export default function Register() {
   }
 
   return (
-    <AuthCard
+    <AuthLayout
       icon="register"
+      tone="violet"
       title="Create your account"
       subtitle="Start watching your websites and APIs."
       footer={
@@ -131,6 +132,6 @@ export default function Register() {
           </SubmitButton>
         </form>
       </div>
-    </AuthCard>
+    </AuthLayout>
   );
 }

@@ -7,7 +7,16 @@ import Footer from "./footer";
 
 // These pages draw their own full-width sections and spacing. Every other
 // page gets a narrow column.
-const FULL_WIDTH_PAGES = ["/", "/incidents", "/dashboard", "/settings"];
+const FULL_WIDTH_PAGES = [
+  "/",
+  "/incidents",
+  "/dashboard",
+  "/settings",
+  "/login",
+  "/login/code",
+  "/register",
+  "/verify-email",
+];
 
 // /monitors/<id> is a full-width page. /monitors/new and /monitors/<id>/edit
 // are forms, so they keep the narrow column.

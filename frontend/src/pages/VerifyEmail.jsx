@@ -4,7 +4,7 @@ import FormField from "../components/FormField.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { resendVerification } from "../services/authService.js";
 import { handleApi } from "../utils/handleApi.js";
-import AuthCard from "../components/auth/AuthCard.jsx";
+import AuthLayout from "../components/auth/AuthLayout.jsx";
 import SubmitButton from "../components/SubmitButton.jsx";
 
 // Seconds before "Resend code" is allowed again. Kept equal to the backend's
@@ -88,8 +88,9 @@ export default function VerifyEmail() {
   }
 
   return (
-    <AuthCard
+    <AuthLayout
       icon="mail"
+      tone="amber"
       title="Confirm your email"
       subtitle={
         <>
@@ -161,6 +162,6 @@ export default function VerifyEmail() {
           </button>
         )}
       </div>
-    </AuthCard>
+    </AuthLayout>
   );
 }
