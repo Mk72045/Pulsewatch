@@ -7,7 +7,7 @@ import Footer from "./footer";
 
 // These pages draw their own full-width sections and spacing. Every other
 // page gets a narrow column.
-const FULL_WIDTH_PAGES = ["/", "/incidents", "/dashboard"];
+const FULL_WIDTH_PAGES = ["/", "/incidents", "/dashboard", "/settings"];
 
 function mainClass(pathname) {
   if (FULL_WIDTH_PAGES.includes(pathname)) {
