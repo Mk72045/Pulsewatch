@@ -84,7 +84,7 @@ function EmptyChart() {
 function Chart({ points, spanHours, measured }) {
   const width = Math.max(measured, MIN_WIDTH);
   // A little taller on a wide screen, so the line does not look flat.
-  const height = width >= 900 ? 300 : 236;
+  const height = width >= 1000 ? 340 : width >= 640 ? 280 : 236;
   const chartBottom = height - 72;
   const stripTop = height - 48;
   const axisLabelY = height - 12;

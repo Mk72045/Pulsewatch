@@ -19,7 +19,7 @@ export default function MonitorLastError({ monitor }) {
         <p className="text-sm font-semibold text-red-800">
           Last check reported a problem
         </p>
-        <p className="mt-0.5 text-sm break-words text-red-700">
+        <p className="mt-0.5 text-sm wrap-break-words text-red-700">
           {monitor.lastError}
           {monitor.status !== "down"
             ? ". Checking again to confirm before opening an incident."

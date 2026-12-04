@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { monitorState } from "../../utils/monitorState.js";
 import BackLink from "../BackLink.jsx";
 import NavIcon from "../navbar/NavIcon.jsx";
+import PageContainer from "../PageContainer.jsx";
 import StatusBadge from "../StatusBadge.jsx";
 
 const focus =
@@ -85,39 +86,45 @@ export default function MonitorHero({ monitor, deleting, onDelete, children }) {
         className={`pointer-events-none absolute -bottom-24 left-1/4 h-64 w-64 rounded-full blur-3xl ${theme.blobB}`}
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-16 md:px-6 lg:pt-8">
+      <PageContainer className="relative pt-6 pb-16 lg:pt-8">
         <BackLink to="/dashboard">Dashboard</BackLink>
 
-        <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-1 items-start gap-4">
+        {/* On a phone the buttons go below the name, so the name gets the full width. */}
+        <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex min-w-0 items-start gap-3 sm:gap-4">
             <span
-              className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 ${theme.tile}`}
+              className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 sm:h-12 sm:w-12 ${theme.tile}`}
             >
               <NavIcon name={theme.icon} className="h-6 w-6" />
             </span>
 
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h1
-                  className={`max-w-full min-w-0 truncate bg-linear-to-r bg-clip-text py-0.5 text-3xl font-bold tracking-tight text-transparent sm:text-4xl ${theme.title}`}
-                >
-                  {monitor.name}
-                </h1>
+              {/* No truncate: a long name wraps onto the next line. */}
+              <h1
+                className={`bg-linear-to-r bg-clip-text py-0.5 text-2xl leading-tight font-bold tracking-tight text-transparent [overflow-wrap:anywhere] sm:text-4xl ${theme.title}`}
+              >
+                {monitor.name}
+              </h1>
+
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <StatusBadge monitor={monitor} />
+                <span className="text-sm text-slate-600">{theme.message}</span>
               </div>
 
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600">
+              {/* The whole address is shown, and it wraps when it is long. */}
+              <p className="mt-2 flex items-start gap-1.5 text-sm text-slate-600">
                 <NavIcon
                   name="globe"
-                  className="h-4 w-4 shrink-0 text-slate-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
                 />
-                <span className="truncate">{monitor.url}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">
+                  {monitor.url}
+                </span>
               </p>
-              <p className="mt-1 text-sm text-slate-500">{theme.message}</p>
             </div>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex shrink-0 gap-2">
             <Link
               to={`/monitors/${monitor._id}/edit`}
               className={`${buttonBase} border-slate-300 text-slate-700 hover:bg-slate-50`}
@@ -138,7 +145,7 @@ export default function MonitorHero({ monitor, deleting, onDelete, children }) {
         </div>
 
         {children ? <div className="mt-8">{children}</div> : null}
-      </div>
+      </PageContainer>
 
       {/* A heartbeat line that repeats across the full width. */}
       <svg

@@ -3,15 +3,14 @@ import BackLink from "../components/BackLink.jsx";
 import ListSkeleton from "../components/ListSkeleton.jsx";
 import LoadError from "../components/LoadError.jsx";
 import MonitorChartCard from "../components/monitor/MonitorChartCard.jsx";
+import MonitorDetails from "../components/monitor/MonitorDetails.jsx";
 import MonitorHero from "../components/monitor/MonitorHero.jsx";
 import MonitorInsights from "../components/monitor/MonitorInsights.jsx";
 import MonitorLastError from "../components/monitor/MonitorLastError.jsx";
 import MonitorStats from "../components/monitor/MonitorStats.jsx";
 import PageBackdrop from "../components/PageBackdrop.jsx";
+import PageContainer from "../components/PageContainer.jsx";
 import useMonitorDetail from "../hooks/useMonitorDetail.hook.js";
-
-// The width of the content under the banner. It lines up with the navbar.
-const wrap = "mx-auto max-w-6xl px-4 py-8 md:px-6";
 
 export default function MonitorDetail() {
   const { id } = useParams();
@@ -21,9 +20,9 @@ export default function MonitorDetail() {
   if (status === "loading") {
     return (
       <PageBackdrop>
-        <div className={wrap}>
+        <PageContainer className="py-8">
           <ListSkeleton label="Loading monitor..." />
-        </div>
+        </PageContainer>
       </PageBackdrop>
     );
   }
@@ -31,10 +30,10 @@ export default function MonitorDetail() {
   if (status === "error") {
     return (
       <PageBackdrop>
-        <div className={`${wrap} space-y-4`}>
+        <PageContainer className="space-y-4 py-8">
           <LoadError message={detail.loadError} onRetry={detail.retry} />
           <BackLink to="/dashboard">Back to dashboard</BackLink>
-        </div>
+        </PageContainer>
       </PageBackdrop>
     );
   }
@@ -49,10 +48,11 @@ export default function MonitorDetail() {
         <MonitorStats monitor={monitor} history={history} range={range} />
       </MonitorHero>
 
-      <div className={`${wrap} space-y-6`}>
+      <PageContainer className="space-y-6 py-8">
         <MonitorLastError monitor={monitor} />
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        {/* items-start: each card is only as tall as its own content. */}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_24rem]">
           <MonitorChartCard
             range={range}
             onRange={detail.setRange}
@@ -60,9 +60,16 @@ export default function MonitorDetail() {
             status={detail.historyStatus}
             spanHours={detail.spanHours}
           />
-          {history ? <MonitorInsights history={history} range={range} /> : null}
+
+          <div className="space-y-6">
+            <MonitorDetails monitor={monitor} />
+            {history ? (
+              <MonitorInsights history={history} range={range} />
+            ) : null}
+          </div>
         </div>
-      </div>
+      </PageContainer>
     </PageBackdrop>
   );
 }
+  
