@@ -3,9 +3,27 @@
 // find a class that is built from pieces.
 
 export const stats = [
-  { value: "2", label: "alert channels", text: "Email and Telegram" },
-  { value: "2", label: "failed checks in a row", text: "open an incident" },
-  { value: "3", label: "chart ranges", text: "6 hours, 24 hours, 7 days" },
+  {
+    value: "2",
+    label: "alert channels",
+    text: "Email and Telegram",
+    icon: "bell",
+    tone: "violet",
+  },
+  {
+    value: "2",
+    label: "failed checks in a row",
+    text: "open an incident",
+    icon: "incidents",
+    tone: "amber",
+  },
+  {
+    value: "3",
+    label: "chart ranges",
+    text: "6 hours, 24 hours, 7 days",
+    icon: "chart",
+    tone: "sky",
+  },
 ];
 
 export const steps = [
