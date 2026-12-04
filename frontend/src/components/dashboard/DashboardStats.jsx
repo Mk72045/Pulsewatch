@@ -23,9 +23,7 @@ function averageUptime(monitors, summaryById) {
 // Full class names are passed in, so Tailwind finds them.
 function Tile({ box, chip, icon, label, children }) {
   return (
-    <li
-      className={`min-w-0 rounded-2xl border p-3.5 shadow-sm sm:p-4 ${box}`}
-    >
+    <li className={`min-w-0 rounded-2xl border p-3.5 shadow-sm sm:p-4 ${box}`}>
       <div className="flex items-center gap-2.5">
         <span
           className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${chip}`}
@@ -115,9 +113,7 @@ export default function DashboardStats({ monitors, summaryById, max }) {
 
       <Tile
         box={
-          down > 0
-            ? "border-red-300 bg-red-100"
-            : "border-red-100 bg-red-50/70"
+          down > 0 ? "border-red-300 bg-red-100" : "border-red-100 bg-red-50/70"
         }
         chip="bg-red-100 text-red-600"
         icon="incidents"

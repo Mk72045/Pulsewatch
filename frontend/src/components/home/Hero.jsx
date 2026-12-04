@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import NavIcon from "../navbar/NavIcon.jsx";
 import Container from "./Container.jsx";
 import SamplePreview from "./SamplePreview.jsx";
+import { failedChecksSentence } from "./homeData.js";
 
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600";
@@ -27,7 +28,7 @@ export default function Hero({ user }) {
       />
 
       <Container className="py-12 sm:py-16 lg:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12 xl:gap-20">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1 text-xs font-semibold text-emerald-700">
               <span className="relative flex h-2 w-2">
@@ -45,9 +46,9 @@ export default function Hero({ user }) {
             </h1>
 
             <p className="mt-4 max-w-xl text-base text-slate-600 sm:text-lg">
-              Pulsewatch checks your websites and APIs on a schedule. Two failed
-              checks in a row open an incident and send you an email and a
-              Telegram message. When the site recovers, the incident closes by
+              Pulsewatch checks your websites and APIs on a schedule.{" "}
+              {failedChecksSentence} open an incident and send you an email and
+              a Telegram message. When the site recovers, the incident closes by
               itself.
             </p>
 

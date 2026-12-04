@@ -1,8 +1,15 @@
 import { Link } from "react-router-dom";
 import Container from "./Container.jsx";
+import { MONITOR_INTERVALS } from "../../utils/constants.js";
 
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+const perks = [
+  `Checks every ${Math.min(...MONITOR_INTERVALS)} to ${Math.max(...MONITOR_INTERVALS)} minutes`,
+  "Email and Telegram alerts",
+  "Public status page",
+];
 
 export default function FinalCta({ user }) {
   return (
@@ -22,6 +29,17 @@ export default function FinalCta({ user }) {
               ? "Open your dashboard to see uptime, response times and incidents."
               : "Create an account, add a URL and Pulsewatch tells you when it goes down."}
           </p>
+
+          <ul className="mt-6 flex flex-wrap justify-center gap-2">
+            {perks.map((perk) => (
+              <li
+                key={perk}
+                className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/30"
+              >
+                {perk}
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             {user ? (

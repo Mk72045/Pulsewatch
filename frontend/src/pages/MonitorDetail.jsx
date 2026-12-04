@@ -10,18 +10,10 @@ import { fetchMonitorHistory } from "../services/historyService.js";
 import { deleteMonitor, fetchMonitor } from "../services/monitorService.js";
 import { timeAgo } from "../utils/formatTime.js";
 import { handleApi } from "../utils/handleApi.js";
+import { CHART_RANGES } from "../utils/constants.js";
 
 const secondaryButton =
   "rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 disabled:opacity-60";
-
-// The three windows the chart can show, with the wording used on the buttons.
-const RANGES = [
-  { key: "6h", label: "6 hours" },
-  { key: "24h", label: "24 hours" },
-  { key: "7d", label: "7 days" },
-];
-
-const SPAN_HOURS = { "6h": 6, "24h": 24, "7d": 24 * 7 };
 
 function uptimeTone(percent) {
   if (percent === null) {
@@ -55,6 +47,9 @@ export default function MonitorDetail() {
   // The chart loads separately, so changing the range does not blank the page.
   const [historyStatus, setHistoryStatus] = useState("loading");
   const [deleting, setDeleting] = useState(false);
+
+  // How many hours the chart covers for the chosen range.
+  const spanHours = CHART_RANGES.find((item) => item.key === range)?.hours;
 
   useEffect(() => {
     async function load() {
@@ -232,7 +227,7 @@ export default function MonitorDetail() {
             role="group"
             aria-label="Chart time range"
           >
-            {RANGES.map((option) => (
+            {CHART_RANGES.map((option) => (
               <button
                 key={option.key}
                 type="button"
@@ -261,10 +256,7 @@ export default function MonitorDetail() {
         ) : null}
 
         {historyStatus === "ready" && history ? (
-          <ResponseChart
-            points={history.points}
-            spanHours={SPAN_HOURS[range]}
-          />
+          <ResponseChart points={history.points} spanHours={spanHours} />
         ) : null}
       </div>
     </section>

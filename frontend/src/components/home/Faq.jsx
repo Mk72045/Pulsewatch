@@ -16,7 +16,7 @@ export default function Faq() {
           title="Frequently asked questions"
         />
 
-        <div className="mx-auto mt-10 grid max-w-4xl gap-3 lg:grid-cols-2 lg:items-start">
+        <div className="mx-auto mt-10 grid max-w-5xl gap-3 lg:grid-cols-2 lg:items-start xl:max-w-6xl">
           {faq.map((item) => (
             <details
               key={item.question}

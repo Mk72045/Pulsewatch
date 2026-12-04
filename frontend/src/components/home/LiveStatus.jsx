@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import api from "../../services/api.js";
 import NavIcon from "../navbar/NavIcon.jsx";
 import Container from "./Container.jsx";
+import LiveStatusNotes from "./LiveStatusNotes.jsx";
 
 function formatUptime(seconds) {
   if (typeof seconds !== "number") {
@@ -141,11 +142,8 @@ export default function LiveStatus() {
     : [];
 
   return (
-    <section
-      aria-labelledby="live-status-title"
-            className="py-12 sm:py-16"
-    >
-      <Container>
+    <section aria-labelledby="live-status-title" className="py-12 sm:py-16">
+      <Container className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
         <div className="relative isolate overflow-hidden rounded-3xl border border-slate-200 bg-linear-to-br from-white via-white to-emerald-50 p-6 shadow-sm sm:p-8">
           <div className="pointer-events-none absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full bg-emerald-300/25 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 -left-10 -z-10 h-64 w-64 rounded-full bg-sky-300/20 blur-3xl" />
@@ -262,6 +260,7 @@ export default function LiveStatus() {
             </ul>
           ) : null}
         </div>
+        <LiveStatusNotes />
       </Container>
     </section>
   );

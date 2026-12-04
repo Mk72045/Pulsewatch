@@ -1,4 +1,6 @@
 import NavIcon from "../navbar/NavIcon.jsx";
+import { CHART_RANGES } from "../../utils/constants.js";
+import { failedChecksSentence } from "./homeData.js";
 
 // Small pictures of the app, drawn with plain markup.
 // They use example data and every one says so.
@@ -10,15 +12,18 @@ export function ChartMock() {
   return (
     <div className="rounded-xl bg-white p-4 ring-1 ring-slate-200">
       <div className="flex gap-1.5 text-[11px] font-medium">
-        <span className="rounded-md border border-slate-200 px-2 py-0.5 text-slate-500">
-          6 hours
-        </span>
-        <span className="rounded-md bg-slate-900 px-2 py-0.5 text-white">
-          24 hours
-        </span>
-        <span className="rounded-md border border-slate-200 px-2 py-0.5 text-slate-500">
-          7 days
-        </span>
+        {CHART_RANGES.map((range) => (
+          <span
+            key={range.key}
+            className={
+              range.key === "24h"
+                ? "rounded-md bg-slate-900 px-2 py-0.5 text-white"
+                : "rounded-md border border-slate-200 px-2 py-0.5 text-slate-500"
+            }
+          >
+            {range.label}
+          </span>
+        ))}
       </div>
 
       <svg
@@ -52,7 +57,7 @@ export function ChartMock() {
 const incidents = [
   {
     name: "api.example.com",
-    note: "2 failed checks in a row",
+    note: failedChecksSentence,
     badge: "Open",
     badgeClass: "bg-red-100 text-red-700",
     dot: "bg-red-500",
@@ -105,7 +110,7 @@ export function AlertMock() {
         Pulsewatch
       </div>
       <p className="rounded-2xl rounded-tl-sm bg-red-50 px-3 py-2 text-sm text-slate-700">
-        my-website is down. 2 failed checks in a row.
+        my-website is down. {failedChecksSentence}.
       </p>
       <p className="rounded-2xl rounded-tl-sm bg-emerald-50 px-3 py-2 text-sm text-slate-700">
         my-website is back up.
