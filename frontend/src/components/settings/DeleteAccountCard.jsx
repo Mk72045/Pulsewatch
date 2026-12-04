@@ -2,7 +2,18 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import { useConfirm } from "../../context/ConfirmContext.jsx";
 import { requestDeleteCode } from "../../services/authService.js";
 import { handleApi } from "../../utils/handleApi.js";
-import TrashIcon from "../TrashIcon.jsx";
+import NavIcon from "../navbar/NavIcon.jsx";
+
+const focus =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600";
+
+// What a deletion removes. The same things the confirm dialog tells the user.
+const removed = [
+  "Your monitors",
+  "Check history",
+  "All incidents",
+  "Email and Telegram alerts",
+];
 
 export default function DeleteAccountCard() {
   const { user, deleteAccount, deleteAccountWithCode } = useAuth();
@@ -68,20 +79,43 @@ export default function DeleteAccountCard() {
   }
 
   return (
-    <div className="rounded-2xl border border-red-200 bg-linear-to-r from-red-50 to-white p-5 shadow-sm">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-start gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-100 text-red-600">
-            <TrashIcon />
+    <section
+      aria-labelledby="danger-title"
+      className="overflow-hidden rounded-3xl border border-red-200 bg-linear-to-r from-red-50 via-white to-white shadow-sm"
+    >
+      <span
+        aria-hidden="true"
+        className="block h-1 bg-linear-to-r from-red-400 to-orange-400"
+      />
+
+      <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+        <div className="flex min-w-0 items-start gap-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-red-100 text-red-600">
+            <NavIcon name="trash" className="h-5 w-5" />
           </span>
+
           <div className="min-w-0">
-            <h2 className="font-semibold text-red-700">Delete account</h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Permanently remove your account, monitors, history and incidents.
-              This cannot be undone.
+            <h2 id="danger-title" className="text-lg font-semibold text-red-700">
+              Delete account
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm text-slate-600">
+              Permanently remove your account and everything that belongs to
+              it. This cannot be undone.
             </p>
+
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {removed.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 ring-1 ring-red-100"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+
             {!hasPassword ? (
-              <p className="mt-2 text-xs text-slate-600">
+              <p className="mt-3 text-xs text-slate-600">
                 This account has no password, so we email a code to confirm it
                 is you. You can also add a password above.
               </p>
@@ -89,24 +123,15 @@ export default function DeleteAccountCard() {
           </div>
         </div>
 
-        {/* Icon only, with the label shown on hover and on keyboard focus. */}
-        <div className="group relative shrink-0">
-          <button
-            type="button"
-            onClick={handleDeleteAccount}
-            aria-label="Delete account"
-            className="rounded-lg border border-red-300 bg-white p-2 text-red-700 transition-colors hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
-          >
-            <TrashIcon />
-          </button>
-          <span
-            role="tooltip"
-            className="pointer-events-none absolute top-full right-0 z-10 mt-2 rounded-md bg-slate-900 px-2 py-1 text-xs font-medium whitespace-nowrap text-white opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
-          >
-            Delete account
-          </span>
-        </div>
+        <button
+          type="button"
+          onClick={handleDeleteAccount}
+          className={`inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-red-300 bg-white px-5 py-3 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 sm:w-auto ${focus}`}
+        >
+          <NavIcon name="trash" className="h-4 w-4" />
+          Delete account
+        </button>
       </div>
-    </div>
+    </section>
   );
 }

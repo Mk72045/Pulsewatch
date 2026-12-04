@@ -1,4 +1,5 @@
 import NavIcon from "./navbar/NavIcon.jsx";
+import PageContainer from "./PageContainer.jsx";
 
 // Full-width banner for a page: icon, gradient title, a short line, and
 // optional pills (children). Used by pages that have no stats beside the title.
@@ -27,23 +28,23 @@ export default function PageHero({ icon, title, subtitle, children }) {
         className="pointer-events-none absolute top-0 left-1/2 h-56 w-56 rounded-full bg-violet-200/50 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-10 pb-20 md:px-6 lg:pt-14">
+      <PageContainer className="relative pt-10 pb-20 lg:pt-14">
         <div className="flex min-w-0 items-start gap-4">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-emerald-600 shadow-sm ring-1 ring-slate-200">
             <NavIcon name={icon} className="h-6 w-6" />
           </span>
 
           <div className="min-w-0">
-            <h1 className="bg-linear-to-r from-emerald-600 to-teal-600 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
+            <h1 className="bg-linear-to-r from-emerald-600 to-teal-600 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl xl:text-5xl">
               {title}
             </h1>
-            <p className="mt-1 max-w-xl text-sm text-slate-600">{subtitle}</p>
+            <p className="mt-1 max-w-2xl text-sm text-slate-600">{subtitle}</p>
             {children ? (
               <div className="mt-3 flex flex-wrap gap-2">{children}</div>
             ) : null}
           </div>
         </div>
-      </div>
+      </PageContainer>
 
       {/* A heartbeat line that repeats across the full width. */}
       <svg
