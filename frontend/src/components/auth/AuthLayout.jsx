@@ -77,18 +77,23 @@ export default function AuthLayout({
         <AuthPitch />
 
         <div className="mx-auto w-full max-w-lg lg:mx-0 lg:justify-self-end">
-          <span
-            className={`mt-4 bg-linear-to-r bg-clip-text pb-1 text-center text-3xl font-bold tracking-tight text-transparent sm:text-4xl ${style.title}`}
-          >
-            <NavIcon name={icon} className="h-6 w-6" />
-          </span>
+          {/* The icon sits in a row that centres it. */}
+          <div className="flex justify-center">
+            <span
+              className={`grid h-12 w-12 place-items-center rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 ${style.tile}`}
+            >
+              <NavIcon name={icon} className="h-6 w-6" />
+            </span>
+          </div>
 
           <h1
             className={`mt-4 bg-linear-to-r bg-clip-text pb-1 text-center text-3xl font-bold tracking-tight text-transparent sm:text-4xl ${style.title}`}
           >
             {title}
           </h1>
-          <p className="mt-2 text-center text-sm text-slate-600 sm:text-base">{subtitle}</p>
+          <p className="mt-2 text-center text-sm text-slate-600 sm:text-base">
+            {subtitle}
+          </p>
 
           <div className="mt-6 sm:mt-8">{children}</div>
 
