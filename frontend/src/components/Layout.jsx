@@ -18,16 +18,14 @@ const FULL_WIDTH_PAGES = [
   "/verify-email",
 ];
 
-// /monitors/<id> is a full-width page. /monitors/new and /monitors/<id>/edit
-// are forms, so they keep the narrow column.
-function isMonitorDetail(pathname) {
-  const parts = pathname.split("/").filter(Boolean);
-
-  return parts.length === 2 && parts[0] === "monitors" && parts[1] !== "new";
+// Every /monitors/... page is full width: the detail page and the add and edit
+// forms.
+function isMonitorPage(pathname) {
+  return pathname.startsWith("/monitors/");
 }
 
 function mainClass(pathname) {
-  if (FULL_WIDTH_PAGES.includes(pathname) || isMonitorDetail(pathname)) {
+  if (FULL_WIDTH_PAGES.includes(pathname) || isMonitorPage(pathname)) {
     return "w-full flex-1";
   }
 

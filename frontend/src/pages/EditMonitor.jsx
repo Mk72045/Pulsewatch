@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import MonitorForm from "../components/MonitorForm.jsx";
+import MonitorForm from "../components/monitor/MonitorForm.jsx";
+import MonitorFormLayout from "../components/monitor/MonitorFormLayout.jsx";
 import { fetchMonitor, updateMonitor } from "../services/monitorService.js";
 import { handleApi } from "../utils/handleApi.js";
-import BackLink from "../components/BackLink.jsx";
+
+const pill =
+  "inline-flex max-w-full items-center rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200";
 
 export default function EditMonitor() {
   // The :id part of the URL /monitors/:id/edit
@@ -46,41 +49,44 @@ export default function EditMonitor() {
   }
 
   return (
-    <section>
-      <BackLink to="/dashboard">Back to dashboard</BackLink>
-      <h1 className="mt-3 text-2xl font-bold text-slate-900">Edit monitor</h1>
-      <p className="mt-1 text-sm text-slate-500">
-        Change the address or the settings of this monitor.
-      </p>
+    <MonitorFormLayout
+      icon="edit"
+      title="Edit monitor"
+      subtitle="Change the address or the settings of this monitor."
+      pills={
+        status === "ready" ? (
+          <span className={pill}>
+            <span className="truncate">{monitor.name}</span>
+          </span>
+        ) : null
+      }
+    >
+      {status === "loading" ? (
+        <div
+          role="status"
+          className="h-64 animate-pulse rounded-2xl bg-slate-200/80 motion-reduce:animate-none"
+        >
+          <span className="sr-only">Loading monitor...</span>
+        </div>
+      ) : null}
 
-      <div className="mt-6 max-w-lg">
-        {status === "loading" ? (
-          <div
-            role="status"
-            className="h-64 animate-pulse rounded-lg bg-slate-200"
-          >
-            <span className="sr-only">Loading monitor...</span>
-          </div>
-        ) : null}
+      {status === "error" ? (
+        <p
+          role="alert"
+          className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+        >
+          {loadError}
+        </p>
+      ) : null}
 
-        {status === "error" ? (
-          <p
-            role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
-          >
-            {loadError}
-          </p>
-        ) : null}
-
-        {status === "ready" ? (
-          <MonitorForm
-            submitLabel="Save changes"
-            initial={monitor}
-            onSubmit={handleSubmit}
-            onCancel={() => navigate("/dashboard")}
-          />
-        ) : null}
-      </div>
-    </section>
+      {status === "ready" ? (
+        <MonitorForm
+          submitLabel="Save changes"
+          initial={monitor}
+          onSubmit={handleSubmit}
+          onCancel={() => navigate("/dashboard")}
+        />
+      ) : null}
+    </MonitorFormLayout>
   );
 }
