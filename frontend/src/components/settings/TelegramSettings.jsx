@@ -17,9 +17,11 @@ const focus =
 // The shape of every button, then the colours. Kept apart on purpose: two
 // colour classes on one element would fight each other.
 const base = `inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors disabled:opacity-60 ${focus}`;
-const neutral = "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50";
+const neutral =
+  "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50";
 const danger = "border border-red-200 bg-white text-red-700 hover:bg-red-50";
-const dark = "bg-slate-900 font-semibold text-white shadow-sm hover:bg-slate-800";
+const dark =
+  "bg-slate-900 font-semibold text-white shadow-sm hover:bg-slate-800";
 
 const linkSteps = [
   "Open the link below.",
@@ -166,7 +168,10 @@ export default function TelegramSettings() {
         <div className="mt-3">
           <ol className="space-y-2">
             {linkSteps.map((step, index) => (
-              <li key={step} className="flex items-center gap-3 text-sm text-slate-700">
+              <li
+                key={step}
+                className="flex items-center gap-3 text-sm text-slate-700"
+              >
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sky-100 text-xs font-bold text-sky-700">
                   {index + 1}
                 </span>

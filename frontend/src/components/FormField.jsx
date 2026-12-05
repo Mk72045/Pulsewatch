@@ -30,7 +30,10 @@ export default function FormField({
 
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold text-slate-700">
+      <label
+        htmlFor={id}
+        className="block text-sm font-semibold text-slate-700"
+      >
         {label}
       </label>
       <div className="relative mt-1.5">

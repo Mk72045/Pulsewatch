@@ -32,7 +32,10 @@ export default function SettingsGroup({
       aria-labelledby={`${id}-title`}
       className={`min-w-0 scroll-mt-24 overflow-hidden rounded-3xl ring-1 ${style.frame}`}
     >
-      <span aria-hidden="true" className={`block h-1 bg-linear-to-r ${style.bar}`} />
+      <span
+        aria-hidden="true"
+        className={`block h-1 bg-linear-to-r ${style.bar}`}
+      />
 
       <div className="p-4 sm:p-6">
         <header className="flex items-start gap-3">
@@ -42,7 +45,10 @@ export default function SettingsGroup({
             <NavIcon name={icon} className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <h2 id={`${id}-title`} className="text-lg font-semibold text-slate-900">
+            <h2
+              id={`${id}-title`}
+              className="text-lg font-semibold text-slate-900"
+            >
               {title}
             </h2>
             <p className="text-sm text-slate-600">{text}</p>

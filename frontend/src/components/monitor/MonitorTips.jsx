@@ -43,7 +43,9 @@ export default function MonitorTips() {
               <NavIcon name={step.icon} className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-slate-900">{step.title}</p>
+              <p className="text-sm font-semibold text-slate-900">
+                {step.title}
+              </p>
               <p className="mt-0.5 text-sm text-slate-600">{step.text}</p>
             </div>
           </li>

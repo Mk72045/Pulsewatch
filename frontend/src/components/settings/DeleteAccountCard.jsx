@@ -95,12 +95,15 @@ export default function DeleteAccountCard() {
           </span>
 
           <div className="min-w-0">
-            <h2 id="danger-title" className="text-lg font-semibold text-red-700">
+            <h2
+              id="danger-title"
+              className="text-lg font-semibold text-red-700"
+            >
               Delete account
             </h2>
             <p className="mt-1 max-w-2xl text-sm text-slate-600">
-              Permanently remove your account and everything that belongs to
-              it. This cannot be undone.
+              Permanently remove your account and everything that belongs to it.
+              This cannot be undone.
             </p>
 
             <ul className="mt-3 flex flex-wrap gap-2">

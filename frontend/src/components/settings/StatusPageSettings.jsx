@@ -153,7 +153,11 @@ export default function StatusPageSettings() {
                 onFocus={(event) => event.target.select()}
                 className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
               />
-              <button type="button" onClick={handleCopy} className={actionButton}>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className={actionButton}
+              >
                 <NavIcon name={copied ? "check" : "plus"} className="h-4 w-4" />
                 {copied ? "Copied" : "Copy"}
               </button>
@@ -180,7 +184,9 @@ export default function StatusPageSettings() {
                   className="flex items-center justify-between gap-3 rounded-lg bg-white px-3 py-2 text-sm ring-1 ring-slate-200"
                 >
                   <span className="min-w-0 truncate">
-                    <span className="font-medium text-slate-900">{row.name}</span>{" "}
+                    <span className="font-medium text-slate-900">
+                      {row.name}
+                    </span>{" "}
                     <span className="text-slate-500">{row.url}</span>
                   </span>
                   <span

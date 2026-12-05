@@ -78,7 +78,10 @@ export default function MonitorForm({
 
       {/* Real radio buttons: the keyboard and screen readers work. The input
           is hidden, and the box next to it is styled by "peer". */}
-      <fieldset className="lg:col-span-2" aria-describedby="intervalMinutes-message">
+      <fieldset
+        className="lg:col-span-2"
+        aria-describedby="intervalMinutes-message"
+      >
         <legend className="text-sm font-semibold text-slate-700">
           Check every
         </legend>
@@ -95,7 +98,9 @@ export default function MonitorForm({
                 className="peer sr-only"
               />
               <span className="flex flex-col items-center rounded-xl border border-slate-300 bg-white px-3 py-3 text-center shadow-sm transition-colors hover:border-slate-400 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:ring-1 peer-checked:ring-emerald-500 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-emerald-600 motion-reduce:transition-none">
-                <span className="text-xl font-bold text-slate-900">{minutes}</span>
+                <span className="text-xl font-bold text-slate-900">
+                  {minutes}
+                </span>
                 <span className="text-xs text-slate-600">
                   {minutes === 1 ? "minute" : "minutes"}
                 </span>
@@ -112,7 +117,10 @@ export default function MonitorForm({
             {intervalError}
           </p>
         ) : (
-          <p id="intervalMinutes-message" className="mt-1.5 text-xs text-slate-600">
+          <p
+            id="intervalMinutes-message"
+            className="mt-1.5 text-xs text-slate-600"
+          >
             How often Pulsewatch checks this address.
           </p>
         )}
