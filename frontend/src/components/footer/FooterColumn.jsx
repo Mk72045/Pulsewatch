@@ -4,7 +4,7 @@ import NavIcon from "../navbar/NavIcon.jsx";
 export default function FooterColumn({ title, links }) {
   return (
     <nav aria-label={title}>
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+      <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
         {title}
       </h2>
       <ul className="mt-3 space-y-2 text-sm">
