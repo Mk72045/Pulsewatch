@@ -54,7 +54,7 @@ export default function AuthLayout({
 
   return (
     <section
-      className={`relative isolate flex min-h-[28rem] items-center overflow-clip bg-linear-to-br lg:min-h-[44rem] ${style.bg}`}
+      className={`relative isolate flex min-h-112 items-center overflow-clip bg-linear-to-br lg:min-h-176 ${style.bg}`}
     >
       <span
         aria-hidden="true"

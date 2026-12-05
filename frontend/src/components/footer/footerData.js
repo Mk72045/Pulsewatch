@@ -44,32 +44,38 @@ const intervals = [...MONITOR_INTERVALS].sort((a, b) => a - b);
 // out on purpose: Tailwind cannot find a class that is built from pieces.
 export const features = [
   {
-    text: `Checks every ${intervals[0]} to ${intervals.at(-1)} minutes, as you choose`,
+    title: "Scheduled checks",
+    text: `Every ${intervals[0]} to ${intervals.at(-1)} minutes, as you choose for each URL.`,
     icon: "clock",
     chip: "bg-emerald-100 text-emerald-600",
   },
   {
-    text: `Response time charts for ${rangeList}`,
+    title: "Response charts",
+    text: `Response time charts for ${rangeList}.`,
     icon: "chart",
     chip: "bg-sky-100 text-sky-600",
   },
   {
-    text: `Incidents open after ${failedChecks} and close by themselves`,
+    title: "Incidents",
+    text: `Open after ${failedChecks} and close by themselves.`,
     icon: "incidents",
     chip: "bg-amber-100 text-amber-600",
   },
   {
-    text: "Email and Telegram alerts when a site goes down and when it is back",
+    title: "Email and Telegram",
+    text: "Alerts when a site goes down and when it is back.",
     icon: "bell",
     chip: "bg-violet-100 text-violet-600",
   },
   {
-    text: "A public status page you can share",
+    title: "Public status page",
+    text: "Share one page with anyone. Nothing private is shown.",
     icon: "globe",
     chip: "bg-teal-100 text-teal-600",
   },
   {
-    text: "A dashboard with search and filters for every monitor",
+    title: "Live dashboard",
+    text: "Search and filter every monitor, and pause one during maintenance.",
     icon: "dashboard",
     chip: "bg-indigo-100 text-indigo-600",
   },

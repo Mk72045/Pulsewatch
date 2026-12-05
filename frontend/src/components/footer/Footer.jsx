@@ -44,10 +44,10 @@ export default function Footer({ user }) {
         className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-56 w-56 rounded-full bg-violet-200/30 blur-3xl"
       />
 
-      <PageContainer className="py-10 lg:py-14">
+      <PageContainer className="space-y-10 py-10 lg:space-y-14 lg:py-14">
         <FooterCta user={user} />
 
-        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
             <Link
               to="/"
@@ -80,7 +80,7 @@ export default function Footer({ user }) {
 
         <section
           aria-labelledby="footer-does"
-          className="mt-10 rounded-3xl border border-slate-200 bg-white/80 p-5 shadow-sm backdrop-blur sm:p-6 lg:mt-14"
+          className="border-t border-slate-300/60 pt-10 lg:pt-12"
         >
           <h2
             id="footer-does"
@@ -88,25 +88,28 @@ export default function Footer({ user }) {
           >
             What Pulsewatch does
           </h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+          <ul className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <li
-                key={feature.text}
-                className="flex items-start gap-3 rounded-xl bg-white p-3 text-sm text-slate-700 ring-1 ring-slate-200 transition-shadow hover:shadow-md motion-reduce:transition-none"
-              >
+              <li key={feature.title} className="flex items-start gap-4">
                 <span
-                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${feature.chip}`}
+                  className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${feature.chip}`}
                 >
-                  <NavIcon name={feature.icon} className="h-4 w-4" />
+                  <NavIcon name={feature.icon} className="h-5 w-5" />
                 </span>
-                <span className="min-w-0 pt-1.5">{feature.text}</span>
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-slate-900">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">{feature.text}</p>
+                </div>
               </li>
             ))}
           </ul>
         </section>
 
         {/* One row on every screen: the copyright on the left, the button on the right. */}
-        <div className="mt-8 flex items-center justify-between gap-3 border-t border-slate-300/60 pt-6">
+        <div className="flex items-center justify-between gap-3 border-t border-slate-300/60 pt-6">
           <p className="text-xs text-slate-600">
             &copy; {new Date().getFullYear()} Pulsewatch
           </p>
