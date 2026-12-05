@@ -2,15 +2,15 @@ import NavIcon from "../components/navbar/NavIcon.jsx";
 import PageBackdrop from "../components/PageBackdrop.jsx";
 import PageContainer from "../components/PageContainer.jsx";
 import PageHero from "../components/PageHero.jsx";
-import PasswordSettings from "../components/PasswordSettings.jsx";
 import AlertsExplainer from "../components/settings/AlertsExplainer.jsx";
 import DeleteAccountCard from "../components/settings/DeleteAccountCard.jsx";
 import EmailSettings from "../components/settings/EmailSettings.jsx";
 import SettingsGroup from "../components/settings/SettingsGroup.jsx";
 import SettingsSidebar from "../components/settings/SettingsSidebar.jsx";
-import StatusPageSettings from "../components/StatusPageSettings.jsx";
-import TelegramSettings from "../components/TelegramSettings.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
+import PasswordSettings from "../components/settings/PasswordSettings.jsx";
+import StatusPageSettings from "../components/settings/StatusPageSettings.jsx";
+import TelegramSettings from "../components/settings/TelegramSettings.jsx";
 
 const pill =
   "inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200";

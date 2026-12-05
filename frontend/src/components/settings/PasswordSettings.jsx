@@ -1,10 +1,10 @@
 import { useState } from "react";
-import FormField from "../components/FormField.jsx";
-import { useAuth } from "../context/AuthContext.jsx";
-import { handleApi } from "../utils/handleApi.js";
-
-const saveButton =
-  "rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-60";
+import { useAuth } from "../../context/AuthContext.jsx";
+import { handleApi } from "../../utils/handleApi.js";
+import FormField from "../FormField.jsx";
+import PasswordChecklist from "../PasswordChecklist.jsx";
+import SubmitButton from "../SubmitButton.jsx";
+import SettingsCard from "./SettingsCard.jsx";
 
 // Lets a Google account add a password, so Google stops being the only way in.
 // Accounts that already have one can change it here too. Either way the
@@ -59,25 +59,39 @@ export default function PasswordSettings() {
     setForm({ currentPassword: "", newPassword: "" });
   }
 
+  const badge = (
+    <span
+      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+        hasPassword
+          ? "bg-emerald-100 text-emerald-800"
+          : "bg-amber-100 text-amber-800"
+      }`}
+    >
+      {hasPassword ? "Set" : "Not set"}
+    </span>
+  );
+
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
-      <h2 className="font-medium">
-        {hasPassword ? "Change password" : "Add a password"}
-      </h2>
-      <p className="mt-1 text-sm text-slate-600">
+    <SettingsCard
+      tone="violet"
+      icon="key"
+      title={hasPassword ? "Change password" : "Add a password"}
+      badge={badge}
+    >
+      <p className="text-sm text-slate-600">
         {hasPassword
           ? "Use a strong password you do not use anywhere else."
           : "You signed up with Google. Add a password so you can also log in with your email."}
       </p>
 
       {!hasPassword ? (
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-slate-600">
           This also lets you delete your account later, which asks for a
           password.
         </p>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="mt-3 space-y-3">
+      <form onSubmit={handleSubmit} className="mt-4 space-y-4">
         {hasPassword ? (
           <FormField
             id="currentPassword"
@@ -91,26 +105,28 @@ export default function PasswordSettings() {
           />
         ) : null}
 
-        <FormField
-          id="newPassword"
-          label={hasPassword ? "New password" : "Password"}
-          type="password"
-          autoComplete="new-password"
-          required
-          value={form.newPassword}
-          onChange={handleChange}
-          error={fieldErrors.newPassword}
-          hint="At least 8 characters, with an uppercase letter, a lowercase letter and a special character."
-        />
+        <div>
+          <FormField
+            id="newPassword"
+            label={hasPassword ? "New password" : "Password"}
+            type="password"
+            autoComplete="new-password"
+            required
+            value={form.newPassword}
+            onChange={handleChange}
+            error={fieldErrors.newPassword}
+          />
+          <PasswordChecklist value={form.newPassword} />
+        </div>
 
-        <button type="submit" disabled={submitting} className={saveButton}>
-          {submitting
-            ? "Saving..."
-            : hasPassword
-              ? "Change password"
-              : "Add password"}
-        </button>
+        <SubmitButton
+          loading={submitting}
+          loadingText="Saving..."
+          className="sm:w-auto sm:px-6"
+        >
+          {hasPassword ? "Change password" : "Add password"}
+        </SubmitButton>
       </form>
-    </div>
+    </SettingsCard>
   );
 }
